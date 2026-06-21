@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 91% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 91% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 91% 8%;
+    --primary: 338 100% 59%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 330 100% 97%;
+    --secondary-foreground: 338 100% 44%;
+    --muted: 330 40% 97%;
+    --muted-foreground: 240 18% 54%;
+    --accent: 330 100% 94%;
+    --accent-foreground: 338 100% 44%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 320 33% 91%;
+    --input: 320 33% 91%;
+    --ring: 338 100% 59%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+  body {
+    background: #f8f4f8;
+    color: #0f0f1a;
+    font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+    @apply antialiased;
+  }
+  a { text-decoration: none; color: inherit; }
+  img { display: block; max-width: 100%; }
+  button { font-family: inherit; }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* V3 gradient utilities */
+  .bg-pk-gradient {
+    background: linear-gradient(135deg, #ff2d78 0%, #e0005e 100%);
+  }
+  .bg-pk-bar-gradient {
+    background: linear-gradient(90deg, #e0005e 0%, #ff2d78 50%, #ff6fa8 100%);
+  }
+
+  /* V3 product card hover button */
+  .p-cart-reveal {
+    opacity: 0;
+    transform: translateY(4px);
+    transition: all 0.2s;
+  }
+  .group:hover .p-cart-reveal {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* wishlist btn reveal */
+  .wish-reveal {
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.2s;
+  }
+  .group:hover .wish-reveal {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
